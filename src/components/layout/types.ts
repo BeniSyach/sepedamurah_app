@@ -17,6 +17,7 @@ type BaseNavItem = {
   title: string
   badge?: string
   icon?: React.ElementType
+  hidden?: boolean
 }
 
 type NavLink = BaseNavItem & {
@@ -35,6 +36,7 @@ type NavGroup = {
   id: string
   title: string
   items: NavItem[]
+  hidden?: boolean
 }
 
 type SidebarData = {

@@ -52,6 +52,8 @@ export function AuthenticatedLayout({ children }: AuthenticatedLayoutProps) {
 
   function filterMenuItems(items: NavItem[], allowedIds: string[]): NavItem[] {
     return items.reduce<NavItem[]>((acc, item) => {
+      if (item.hidden) return acc
+
       // untuk collapsible
       let filteredChildren: NavItem[] | undefined = undefined
       if ('items' in item && item.items) {
@@ -80,6 +82,7 @@ export function AuthenticatedLayout({ children }: AuthenticatedLayoutProps) {
 
   const filteredNavGroups = useMemo(() => {
     return sidebarData.navGroups
+      .filter((group) => !group.hidden)
       .map((group) => {
         const filteredItems = filterMenuItems(group.items, userMenuNames)
         return { ...group, items: filteredItems }

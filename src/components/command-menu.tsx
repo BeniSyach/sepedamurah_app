@@ -34,42 +34,48 @@ export function CommandMenu() {
       <CommandList>
         <ScrollArea type='hover' className='h-72 pe-1'>
           <CommandEmpty>No results found.</CommandEmpty>
-          {sidebarData.navGroups.map((group) => (
-            <CommandGroup key={group.title} heading={group.title}>
-              {group.items.map((navItem, i) => {
-                if (navItem.url)
-                  return (
-                    <CommandItem
-                      key={`${navItem.url}-${i}`}
-                      value={navItem.title}
-                      onSelect={() => {
-                        runCommand(() => navigate({ to: navItem.url }))
-                      }}
-                    >
-                      <div className='flex size-4 items-center justify-center'>
-                        <ArrowRight className='text-muted-foreground/80 size-2' />
-                      </div>
-                      {navItem.title}
-                    </CommandItem>
-                  )
+          {sidebarData.navGroups
+            .filter((group) => !group.hidden)
+            .map((group) => (
+              <CommandGroup key={group.title} heading={group.title}>
+                {group.items
+                  .filter((navItem) => !navItem.hidden)
+                  .map((navItem, i) => {
+                    if (navItem.url)
+                      return (
+                        <CommandItem
+                          key={`${navItem.url}-${i}`}
+                          value={navItem.title}
+                          onSelect={() => {
+                            runCommand(() => navigate({ to: navItem.url }))
+                          }}
+                        >
+                          <div className='flex size-4 items-center justify-center'>
+                            <ArrowRight className='text-muted-foreground/80 size-2' />
+                          </div>
+                          {navItem.title}
+                        </CommandItem>
+                      )
 
-                return navItem.items?.map((subItem, i) => (
-                  <CommandItem
-                    key={`${navItem.title}-${subItem.url}-${i}`}
-                    value={`${navItem.title}-${subItem.url}`}
-                    onSelect={() => {
-                      runCommand(() => navigate({ to: subItem.url }))
-                    }}
-                  >
-                    <div className='flex size-4 items-center justify-center'>
-                      <ArrowRight className='text-muted-foreground/80 size-2' />
-                    </div>
-                    {navItem.title} <ChevronRight /> {subItem.title}
-                  </CommandItem>
-                ))
-              })}
-            </CommandGroup>
-          ))}
+                    return navItem.items
+                      ?.filter((subItem) => !subItem.hidden)
+                      .map((subItem, i) => (
+                        <CommandItem
+                          key={`${navItem.title}-${subItem.url}-${i}`}
+                          value={`${navItem.title}-${subItem.url}`}
+                          onSelect={() => {
+                            runCommand(() => navigate({ to: subItem.url }))
+                          }}
+                        >
+                          <div className='flex size-4 items-center justify-center'>
+                            <ArrowRight className='text-muted-foreground/80 size-2' />
+                          </div>
+                          {navItem.title} <ChevronRight /> {subItem.title}
+                        </CommandItem>
+                      ))
+                  })}
+              </CommandGroup>
+            ))}
           <CommandSeparator />
           <CommandGroup heading='Theme'>
             <CommandItem onSelect={() => runCommand(() => setTheme('light'))}>

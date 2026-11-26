@@ -500,6 +500,7 @@ export const sidebarData: SidebarData = {
           id: 'skpp',
           title: 'SKPP',
           icon: FileText,
+          hidden: true,
           items: [
             {
               id: 'skpp-permohonan',
@@ -785,6 +786,7 @@ export const sidebarData: SidebarData = {
           title: 'Laporan Pembukuan',
           url: '/laporan/buku-laporan',
           icon: BookOpen,
+          hidden: true,
         },
         {
           id: 'laporan-realisasi-sumber-dana',
